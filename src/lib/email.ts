@@ -22,7 +22,7 @@ export async function sendWelcomeEmail(to: string): Promise<void> {
   const resend = getResendClient();
 
   const { error } = await resend.emails.send({
-    from: "Reyvo <no-reply@reyvo.com>",
+    from: "Reyvo <onboarding@resend.dev>",
     to,
     subject: "You're on the Reyvo waitlist",
     text: [
