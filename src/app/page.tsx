@@ -1,6 +1,6 @@
  "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 type Status =
   | { state: "idle" }
@@ -15,6 +15,20 @@ export default function Home() {
   const [status, setStatus] = useState<Status>(initialStatus);
 
   const isLoading = status.state === "loading";
+
+  useEffect(() => {
+    if (status.state !== "success") return;
+    import("canvas-confetti").then(({ default: confetti }) => {
+      const opts = { particleCount: 120, spread: 90, origin: { y: 0.6 }, zIndex: 9999 };
+      confetti(opts);
+      setTimeout(() => {
+        confetti({ ...opts, particleCount: 80, spread: 100, origin: { x: 0.3, y: 0.6 } });
+      }, 150);
+      setTimeout(() => {
+        confetti({ ...opts, particleCount: 80, spread: 100, origin: { x: 0.7, y: 0.6 } });
+      }, 300);
+    });
+  }, [status.state]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -122,14 +136,14 @@ export default function Home() {
             placeholder="you@example.com"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="h-11 flex-1 rounded-full border border-white/10 bg-black/20 px-4 text-sm text-[var(--reyvo-text)] outline-none ring-0 transition focus:border-[var(--reyvo-button)] focus:bg-black/30 focus:ring-2 focus:ring-[var(--reyvo-button)]/40 placeholder:text-[var(--reyvo-text-secondary)] sm:h-12"
+            className="min-h-[52px] flex-1 rounded-full border border-white/10 bg-black/20 px-5 py-3.5 text-base text-[var(--reyvo-text)] outline-none ring-0 transition focus:border-[var(--reyvo-button)] focus:bg-black/30 focus:ring-2 focus:ring-[var(--reyvo-button)]/40 placeholder:text-[var(--reyvo-text-secondary)] sm:min-h-[48px] sm:px-5 sm:py-3 sm:text-base"
             disabled={isLoading}
             required
           />
           <button
             type="submit"
             disabled={isLoading}
-            className="inline-flex h-11 items-center justify-center rounded-full bg-[var(--reyvo-button)] px-5 text-sm font-medium text-white shadow-sm transition hover:bg-[var(--reyvo-button-hover)] disabled:cursor-not-allowed disabled:opacity-70 sm:h-12 sm:px-6"
+            className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[var(--reyvo-button)] px-6 py-3.5 text-base font-medium text-white shadow-sm transition hover:bg-[var(--reyvo-button-hover)] disabled:cursor-not-allowed disabled:opacity-70 sm:min-h-[48px] sm:px-6 sm:py-3"
           >
             {isLoading ? "Joining..." : "Join waitlist"}
           </button>
