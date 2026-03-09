@@ -5,7 +5,7 @@ import { FormEvent, useState } from "react";
 type Status =
   | { state: "idle" }
   | { state: "loading" }
-  | { state: "success"; message: string }
+  | { state: "success" }
   | { state: "error"; message: string };
 
 const initialStatus: Status = { state: "idle" };
@@ -53,10 +53,7 @@ export default function Home() {
       }
 
       setEmail("");
-      setStatus({
-        state: "success",
-        message: data.message ?? "You're on the waitlist.",
-      });
+      setStatus({ state: "success" });
     } catch {
       setStatus({
         state: "error",
@@ -64,6 +61,36 @@ export default function Home() {
       });
     }
   };
+
+  if (status.state === "success") {
+    return (
+      <main className="flex min-h-screen items-center justify-center px-4">
+        <div className="flex w-full max-w-xl flex-col items-center text-center">
+          <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20">
+            <svg
+              className="h-8 w-8 text-emerald-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+          </div>
+          <h1 className="text-2xl font-semibold text-[var(--reyvo-text)] sm:text-3xl">
+            You&apos;re on the waitlist! 🎉
+          </h1>
+          <p className="mt-3 text-[var(--reyvo-text-secondary)]">
+            We&apos;ll be in touch soon.
+          </p>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
@@ -107,12 +134,6 @@ export default function Home() {
             {isLoading ? "Joining..." : "Join waitlist"}
           </button>
         </form>
-
-        {status.state === "success" && (
-          <p className="mt-3 text-sm font-medium text-emerald-300">
-            {status.message}
-          </p>
-        )}
 
         {status.state === "error" && (
           <p className="mt-3 text-sm font-medium text-rose-300">

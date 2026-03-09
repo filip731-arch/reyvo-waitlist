@@ -49,14 +49,6 @@ export async function POST(request: Request) {
       await sendWelcomeEmail(email);
     } catch (emailError) {
       console.error("Resend error", emailError);
-      // Still consider the subscription successful even if email fails.
-      return NextResponse.json(
-        {
-          message:
-            "You're on the waitlist, but we couldn't send a welcome email.",
-        },
-        { status: 200 },
-      );
     }
 
     return NextResponse.json(
