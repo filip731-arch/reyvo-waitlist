@@ -1,6 +1,6 @@
  "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 
 type Status =
   | { state: "idle" }
@@ -15,20 +15,6 @@ export default function Home() {
   const [status, setStatus] = useState<Status>(initialStatus);
 
   const isLoading = status.state === "loading";
-
-  useEffect(() => {
-    if (status.state !== "success") return;
-    import("canvas-confetti").then(({ default: confetti }) => {
-      const opts = { particleCount: 120, spread: 90, origin: { y: 0.6 }, zIndex: 9999 };
-      confetti(opts);
-      setTimeout(() => {
-        confetti({ ...opts, particleCount: 80, spread: 100, origin: { x: 0.3, y: 0.6 } });
-      }, 150);
-      setTimeout(() => {
-        confetti({ ...opts, particleCount: 80, spread: 100, origin: { x: 0.7, y: 0.6 } });
-      }, 300);
-    });
-  }, [status.state]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
